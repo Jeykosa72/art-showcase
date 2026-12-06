@@ -1,0 +1,27 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Local Databases & Uploaded Media
+*.sqlite
+*.sqlite3
+*.db
+apps/api/uploads/*
+!apps/api/uploads/.gitkeep
+
+# AI Agent Local Session & Memory
+.claude/settings.local.json
+.napkin/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

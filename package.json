@@ -1,0 +1,10 @@
+{
+  "name": "art-showcase",
+  "private": true,
+  "author": "Jeykosa72",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build"
+  }
+}
