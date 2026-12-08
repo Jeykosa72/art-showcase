@@ -1,0 +1,72 @@
+[
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A1",
+    "title": "Moonlit Warrior",
+    "category": "Ready",
+    "imageUrl": "https://picsum.photos/seed/anime-warrior-moon/800/1200",
+    "description": "Fantasy warrior character under moonlight with dynamic pose and flowing cape"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A2",
+    "title": "Cyber Samurai",
+    "category": "Custom",
+    "imageUrl": "https://picsum.photos/seed/cyber-samurai-neon/900/1100",
+    "description": "Futuristic samurai with neon accents and tech armor in cyberpunk setting"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A3",
+    "title": "School Days",
+    "category": "Ready",
+    "imageUrl": "https://picsum.photos/seed/anime-school-uniform/700/1000",
+    "description": "Slice of life character in school uniform with cherry blossoms background"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A4",
+    "title": "Dragon Summoner",
+    "category": "Custom",
+    "imageUrl": "https://picsum.photos/seed/dragon-magic-summoner/1000/1200",
+    "description": "Mage character summoning dragon with intricate spell circle effects"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A5",
+    "title": "Watercolor Dreams",
+    "category": "Tradi",
+    "imageUrl": "https://picsum.photos/seed/watercolor-traditional/850/1150",
+    "description": "Traditional watercolor portrait with soft colors and botanical elements"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A6",
+    "title": "Mecha Pilot",
+    "category": "Ready",
+    "imageUrl": "https://picsum.photos/seed/mecha-pilot-cockpit/950/1250",
+    "description": "Sci-fi pilot character in cockpit with holographic displays"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A7",
+    "title": "Ink Brush Fox",
+    "category": "Tradi",
+    "imageUrl": "https://picsum.photos/seed/ink-fox-traditional/800/1100",
+    "description": "Traditional ink brush painting of mystical fox spirit with flowing lines"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A8",
+    "title": "Concept Sketches",
+    "category": "Scrapbook",
+    "imageUrl": "https://picsum.photos/seed/concept-sketch-collection/1100/900",
+    "description": "Collection of character concept sketches and design iterations"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0A9",
+    "title": "Gothic Lolita",
+    "category": "Custom",
+    "imageUrl": "https://picsum.photos/seed/gothic-lolita-fashion/750/1050",
+    "description": "Elaborate gothic lolita fashion design with intricate lace details"
+  },
+  {
+    "id": "01JEMK8X9QZYW2N4P6R7T8V0B0",
+    "title": "Study Poses",
+    "category": "Scrapbook",
+    "imageUrl": "https://picsum.photos/seed/anatomy-pose-study/900/1200",
+    "description": "Anatomy and dynamic pose studies for action sequences"
+  }
+]

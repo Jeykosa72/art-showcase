@@ -34,3 +34,8 @@
 * Harga total dan nominal DP yang dikirim dari frontend tidak boleh dipercaya secara langsung. Backend wajib menghitung ulang total berdasarkan `packageId`, `addonIds`, dan `currency` (`IDR`/`USD`) dari database.
 * Endpoint webhook Xendit wajib memverifikasi header `x-callback-token` secara *constant-time* dan mengecek `idempotency_key` pada tabel `payment_transactions` sebelum memicu transisi status FSM dari `UNPAID_DP` ke `QUEUED`.
 * Validasi setiap unggahan file gambar referensi berdasarkan MIME type (`image/jpeg`, `image/png`, `image/webp`) dan batas ukuran maksimal 5MB.
+
+## 7. Standar Implementasi Animasi (Library-First Policy)
+* Dilarang menulis animasi manual menggunakan vanilla JavaScript (`requestAnimationFrame` kustom, manipulasi style DOM manual berulang, atau perhitungan *interpolation* sendiri).
+* Seluruh efek animasi wajib menggunakan kombinasi **GSAP** (termasuk `ScrollTrigger`), **Anime.js**, komponen `<sakuga-*>`, atau transisi bawaan **Vue 3** (`<Transition>` / `<TransitionGroup>`).
+* Pembuatan animasi manual hanya diperbolehkan sebagai opsi terakhir apabila secara teknis tidak didukung oleh GSAP, Anime.js, maupun Vue 3, dan wajib disertai alasan teknis pada komentar kode.

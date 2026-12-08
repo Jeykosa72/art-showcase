@@ -1,14 +1,22 @@
-# Design System & Motion Tokens — Neo-Brutalism x Anime
+# Design System & Motion Tokens — shira.art (Sakuga-VFX x Yoyu/Ordix Editorial)
 
-## 1. Prinsip Visual & Anti-Slop Rules
-* **Karakter Visual:** Perpaduan struktur grid tegas khas Neo-Brutalism (garis tepi hitam tebal, *hard offset shadow*, kontras tinggi tanpa gradasi) dengan dinamika *impact frame* dan tipografi bergaya manga/anime.
-* **Larangan Keras:** Dilarang menggunakan `backdrop-blur` (*glassmorphism*), *soft drop-shadow* dengan nilai blur > 0px, sudut membulat besar (`rounded-xl` ke atas), atau palet gradasi neon lembut.
+## 1. Identitas Brand & Arah Seni
+
+- **Brand Name:** `shira.art` (`SHIRA.ART // シラ・アート`)
+- **Karakter Visual & Kinetika:**
+  - **Editorial Layout (Yoyu Design):** Tata letak poster Jepang asimetris, aksen teks vertikal (`writing-mode: vertical-rl`), label teknis/frame (`FRM_01`, `ARCHIVE`), tanda registrasi sudut (`+`), dan pembatas *kinetic marquee*.
+  - **Motion & Transitions (Ordix):** *Split-text line masking* (`overflow: hidden`), kurva *easing* tajam `cubicBezier(0.16, 1, 0.3, 1)`, dan transisi grid berjenjang (*staggered reveal*) via Anime.js.
+  - **Component & Color Base (Sakuga-VFX):** Mengadopsi estetika asli library `sakuga-vfx` (garis tepi biru komik/cobalt, efek *impact frame*, pegas mekanis) dari `apps/web/src/vendor/sakuga/core.js`.
+- **Aturan Token `sakuga-vfx` (`--sk-*`):** Dilarang menimpa variabel `--sk-ink`, `--sk-alt-line`, atau `--sk-alt-sh` menjadi hitam polos (`#111111`). Gunakan palet bawaan `core.js` pada kartu (*card*), badge, dan pembatas panel agar UI menyatu secara visual.
+- **Larangan Keras (Anti-Slop):**
+  - Dilarang menggunakan `backdrop-blur` (*glassmorphism*) atau gradasi lembut generik AI.
+  - Dilarang membangun komponen UI kustom jika komponen tersebut sudah tersedia di `apps/web/src/vendor/sakuga/` (`button`, `tabs`, `progress`, `rating`, `toast`, `gallery`).
 
 ---
 
-## 2. Color Tokens & Pemetaan Variabel `sakuga-vfx` (`--sk-*`)
+## 2. Color Tokens & Pemetaan Variabel `sakuga-vfx`
 
-Seluruh komponen Web Component `<sakuga-*>` dikontrol melalui variabel CSS root berikut:
+Token warna global dan penyesuaian struktural Web Component `<sakuga-*>` dikontrol melalui variabel CSS root berikut:
 
 ```css
 :root {
@@ -33,34 +41,145 @@ Seluruh komponen Web Component `<sakuga-*>` dikontrol melalui variabel CSS root 
   --shadow-hard-md: 6px 6px 0px #111111;
   --shadow-hard-lg: 10px 10px 0px #111111;
 
-  /* Sakuga-VFX Shadow DOM Overrides */
+  /* Sakuga-VFX Structural Overrides (Biarkan --sk-ink, --sk-alt-line, --sk-alt-sh bawaan core.js) */
   --sk-bw: var(--border-width);
   --sk-r: var(--radius-sharp);
-  --sk-ink: var(--ink-primary);
   --sk-card: var(--bg-surface);
   --sk-acc: var(--accent-primary);
-  --sk-alt-line: var(--ink-primary);
-  --sk-alt-sh: var(--shadow-hard-sm);
 }
+```
 
-3. Tipografi (Google Fonts)
-Display & Headings: 'Space Grotesk' (Weight: 700, tracking rapat -0.03em, uppercase untuk judul section dan badge status).
+---
 
-Body & UI Controls: 'Inter' (Weight: 400, 500, 700; tinggi baris 1.5 untuk keterbacaan brief dan aturan komisi).
+## 3. Tipografi & Hierarki Editorial
 
-Manga SFX / Annotation Callout: 'Caveat' atau 'Space Mono' (untuk kode pesanan ORD-..., label harga kalkulator, dan anotasi ilustrasi).
+### 3.1 Konfigurasi Font (`@font-face` / Google Fonts)
 
-4. Arsitektur Animasi & Motion Tokens (GSAP + Anime.js + Sakuga-VFX)
-A. Pembagian Tanggung Jawab Library Animasi
-Sakuga-VFX (<sakuga-button>, <sakuga-tabs>, <sakuga-progress>, <sakuga-rating>, <sakuga-toast>): Menangani micro-interaction klik tombol (squash & stretch, impact frame), perpindahan tab, dan indikator progres.
+Gunakan definisi `@font-face` lokal/self-hosted berikut:
 
-GSAP + ScrollTrigger: Menangani animasi berbasis guliran (pinned slide pada bagian aturan Do's & Don'ts, horizontal parallax gallery untuk etalase karya unggulan, dan reveal kartu).
+```css
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 700;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 900;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://gstatic.com) format('truetype');
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url(https://gstatic.com) format('truetype');
+}
+```
 
-Anime.js: Menangani transisi komponen saat perpindahan menu/tab dan stagger kemunculan item kalkulator harga.
+### 3.2 Peran & Skala Tipografi
 
-B. Standar Siklus Hidup & Performa 60fps
-Isolasi Memori Vue 3: Setiap komponen yang menggunakan GSAP wajib menginisialisasi let ctx: gsap.Context di dalam onMounted(() => { ctx = gsap.context(() => { ... }, rootRef.value); }) dan wajib membersihkan seluruh tween serta pin di dalam onUnmounted(() => ctx?.revert()).
+- **Display & Headings:** `'Space Grotesk'` (`700`, tracking rapat `-0.03em`, *line-height* `0.95`, uppercase untuk judul section dan badge status).
+- **Japanese Editorial Accents:** `'Noto Sans JP'` (`700`, `900`, khusus subtitle Katakana/Kanji dan aksen vertikal).
+- **Body & UI Controls:** `'Inter'` (`400`, `500`, `700`, *line-height* `1.5` untuk keterbacaan brief dan aturan komisi).
+- **Technical & Manga SFX Callout:** `'Space Mono'` (`400`, `700`) atau `'Caveat'` (`700`) khusus indeks frame (`FRM_01`), kode pesanan (`ORD-...`), label harga kalkulator, dan anotasi ilustrasi.
 
-GPU-Only Properties: Hanya menganimasikan transform (translate3d, scale, rotate), opacity, dan clip-path.
+### 3.3 Komposisi Judul Section (`SectionHeader.vue`)
 
-Aksesibilitas (prefers-reduced-motion): Membungkus animasi guliran berat di dalam gsap.matchMedia() agar pengguna dengan preferensi reduced motion tetap mendapatkan tata letak statis yang utuh tanpa scroll lock
+- Dilarang merender `H1` atau `H2` sebagai teks polos satu baris.
+- Setiap judul section wajib terdiri dari:
+  1. Indeks teknis `Space Mono` + subtitle Katakana/Kanji (`Noto Sans JP`).
+  2. Judul utama `Space Grotesk` ukuran masif (*line-height* `0.95`) yang dibungkus masker `overflow: hidden` untuk animasi masuk, serta dapat dipadukan dengan garis kecepatan SVG, bingkai panel miring, atau pola halftone CSS.
+  3. Garis pembatas tegas bertoken warna Sakuga dengan tanda silang registrasi `+` di kedua ujungnya.
+
+---
+
+## 4. Arsitektur Komponen Dekorasi Visual
+
+Aplikasi wajib memiliki komponen visual reusable di `apps/web/src/components/ui/`:
+
+- `KineticMarquee.vue`: Pita teks berjalan tanpa henti (*seamless loop* via GSAP/Anime.js) memadukan teks Inggris dan Jepang (`SHIRA.ART // COMMISSION OPEN // イラスト制作`).
+- `EditorialFrame.vue`: Pembungkus kartu karya dengan bingkai bergaya *keyframe* animasi, label nomor urut pojok, dan efek *hover* elevasi tajam.
+- `SectionHeader.vue`: Header poster editorial standar untuk seluruh bagian halaman.
+
+---
+
+## 5. Arsitektur Animasi & Motion Tokens
+
+### 5.1 Pembagian Tanggung Jawab (Library-First)
+
+Prioritaskan penggunaan library resmi berikut dan hindari penulisan loop animasi vanilla JS manual kecuali terdapat keterbatasan teknis eksplisit:
+
+- **Sakuga-VFX (`<sakuga-button>`, `<sakuga-tabs>`, `<sakuga-progress>`, `<sakuga-rating>`, `<sakuga-toast>`):** Menangani micro-interaction klik tombol (*squash & stretch*, *impact frame*), perpindahan tab internal, dan indikator progres.
+- **GSAP + ScrollTrigger:** Menangani timeline kompleks dan animasi berbasis guliran (*pinned slide* pada bagian Do's & Don'ts, *horizontal parallax gallery* pada etalase karya unggulan, serta reveal kartu).
+- **Anime.js + Vue `<Transition>`:** Menangani animasi *mount* awal, transisi keluar-masuk elemen kondisional, perpindahan menu/filter kategori, dan efek stagger pada daftar item kalkulator harga.
+
+### 5.2 Koreografi Transisi & Interaksi
+
+- **Hero Entrance (Anime.js Timeline):** Animasi berurutan saat *mount*: garis kisi latar -> *split-text* baris `H1` (`translateY: ['115%', '0%']`, `rotate: [2, 0]`, `easing: 'cubicBezier(0.16, 1, 0.3, 1)'`) -> kartu karya utama -> `<sakuga-button>`.
+- **Tab & Filter Transition (Anime.js + `<Transition mode="out-in">`):** Saat `<sakuga-tabs>` atau filter kategori berpindah, elemen lama keluar bersih sebelum elemen baru dirender. Grid kartu baru dianimasikan bergaya potongan panel manga menggunakan `anime.stagger(55, { from: 'first' })` pada properti `translateY`/`translateX`, `skewY`/`skewX`, `scale`, dan `opacity` dengan kurva tajam `cubicBezier(0.16, 1, 0.3, 1)` atau `easeOutExpo`.
+
+### 5.3 Standar Responsif & Aksesibilitas (`gsap.matchMedia`)
+
+Seluruh animasi guliran berat wajib dibungkus di dalam `gsap.matchMedia()` untuk menangani perbedaan viewport dan preferensi sistem:
+
+- **Desktop (`(min-width: 768px)`):** Fitur ScrollTrigger dengan `pin: true` (seperti tata letak split *sticky/pinned* pada Do's & Don'ts) dan *horizontal parallax scroll* pada galeri karya unggulan hanya diperbolehkan pada breakpoint ini.
+- **Mobile (`(max-width: 767px)`):** `pin: true` dan *horizontal scroll* wajib dimatikan. Seluruh section mengalir vertikal secara alami (*normal document flow*) dengan animasi reveal ringan (`opacity` dan `translateY`) saat elemen masuk ke viewport.
+- **Reduced Motion (`(prefers-reduced-motion: reduce)`):** Nonaktifkan seluruh animasi guliran berat dan transisi ekstrem agar pengguna mendapatkan tata letak statis yang utuh tanpa *scroll lock*.
+
+### 5.4 Siklus Hidup Memori & Performa 60fps
+
+- **Isolasi Memori Vue 3:** Setiap komponen yang menginisialisasi GSAP wajib membungkus seluruh tween dan ScrollTrigger di dalam `gsap.context()` pada `onMounted` serta membersihkannya via `ctx?.revert()` pada `onUnmounted`:
+
+```ts
+let ctx: gsap.Context | null = null;
+
+onMounted(() => {
+  ctx = gsap.context(() => {
+    // Inisialisasi GSAP & ScrollTrigger di sini
+  }, rootRef.value);
+});
+
+onUnmounted(() => {
+  ctx?.revert();
+});
+```
+
+- **GPU-Only Properties:** Hanya menganimasikan properti yang diproses oleh compositor GPU (`transform: translate3d`, `scale`, `rotate`, `skew`, `opacity`, dan `clip-path`). Dilarang menganimasikan properti pemicu *layout reflow* seperti `width`, `height`, `top`, `left`, atau `margin`.
